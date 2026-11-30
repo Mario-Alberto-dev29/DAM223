@@ -3,7 +3,6 @@ import { SafeAreaView,View,Text, TextInput, Pressable, StyleSheet,} from 'react-
 import { useLocalSearchParams, router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import actualizar from './actualizar';
-import validar2 from './validar2';
 export default function ActualizarUsuarioScreen() {
 
 const params= useLocalSearchParams();
@@ -13,7 +12,7 @@ const [edad,setEdad]= useState(params.edad)
 const [id,setId]= useState(params.id)
 const BaseDatos = useSQLiteContext();    
 const actualizarUsuario = async () => {
-  validar2(id, nombre, edad, BaseDatos);
+  actualizar(id, nombre, edad, BaseDatos);
   router.back();
   router.back();
 };
@@ -52,8 +51,11 @@ const actualizarUsuario = async () => {
 
           <Pressable
           style={styles.boton}
-          onPress={actualizarUsuario}
-          >
+        onPress={async () => {
+        actualizarUsuario(id, nombre, edad, BaseDatos);
+        alert("Usuario agregado");
+        }}
+        >          
           <Text style={styles.textoBoton}>
             Guardar cambios
           </Text>

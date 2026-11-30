@@ -3,7 +3,6 @@ import {View,SafeAreaView,Text,TextInput,Pressable,StyleSheet,} from 'react-nati
 import alta from './alta';
 import { useSQLiteContext } from 'expo-sqlite';
 import { router } from 'expo-router';
-import validar1 from './validar1';
 
 export default function App() {
   const [nombre, setNombre] = useState('');
@@ -36,8 +35,16 @@ export default function App() {
 
         <Pressable
         style={styles.boton}
-        onPress={validar1}
->
+onPress={async () => {
+
+  alert("BOTÓN PRESIONADO");
+
+  const resultado = await alta(nombre, edad, BaseDatos);
+
+  alert("RESULTADO FINAL: " + resultado);
+
+}}
+        >
           <Text style={styles.textoBoton}>
             Agregar Usuario
           </Text>
