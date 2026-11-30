@@ -1,18 +1,26 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {SafeAreaView,View,Text,FlatList,StyleSheet,Pressable
 } from 'react-native';
 import { router } from 'expo-router';
-
+import { useSQLiteContext } from 'expo-sqlite';
 
 export default function ConsultaUsuariosScreen() {
 
-  const usuarios = [
-    { id: '1', nombre: 'Isay Guerra', edad: 22 },
-    { id: '2', nombre: 'Ana López', edad: 19 },
-    { id: '3', nombre: 'Carlos Gonzalez', edad: 25 },
-    { id: '4', nombre: 'Bjork Guerra', edad: 21 },
-    { id: '5', nombre: 'Luisa Martínez', edad: 28 },
-  ];
+const [usuarios, setUsuarios] = useState([]);
+
+const BaseDatos = useSQLiteContext();
+
+  useEffect(() => {
+  load();
+  },[]);
+
+  async function load() {
+    let usuario = [];
+     usuario = await BaseDatos.getAllAsync(
+    'SELECT * FROM usuarios'
+    );
+    setUsuarios(usuario)
+  }
 
   const renderTarjeta = ({ item }) => (
     <Pressable
@@ -43,7 +51,7 @@ export default function ConsultaUsuariosScreen() {
 
       <FlatList
         data={usuarios}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={renderTarjeta}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 20 }}

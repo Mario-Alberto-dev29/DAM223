@@ -49,7 +49,7 @@ const edadVieja = params.edad;
           onPress={() => {
           if (validarFormulario2(nombreViejo, edadVieja, nombre, edad)) {
           router.back();
-          router.back(); // regresa a la lista, no al detalle con datos viejos
+          router.back();
           }
           }}>
           <Text style={styles.textoBoton}>

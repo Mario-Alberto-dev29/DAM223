@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import {View,SafeAreaView,Text,TextInput,Pressable,StyleSheet,} from 'react-native';
+import alta from './alta';
+import { useSQLiteContext } from 'expo-sqlite';
+import { router } from 'expo-router';
+import validar1 from './validar1';
 
 export default function App() {
   const [nombre, setNombre] = useState('');
   const [edad, setEdad] = useState('');
-
+  const BaseDatos = useSQLiteContext();    
+  
   return (
     <SafeAreaView style={styles.container}>
 
@@ -29,7 +34,10 @@ export default function App() {
           onChangeText={setEdad}
         />
 
-        <Pressable style={styles.boton}>
+        <Pressable
+        style={styles.boton}
+        onPress={validar1}
+>
           <Text style={styles.textoBoton}>
             Agregar Usuario
           </Text>

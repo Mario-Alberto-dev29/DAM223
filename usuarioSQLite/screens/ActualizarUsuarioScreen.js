@@ -1,15 +1,22 @@
 import React, { useState } from 'react';
 import { SafeAreaView,View,Text, TextInput, Pressable, StyleSheet,} from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
-
+import { useLocalSearchParams, router } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import actualizar from './actualizar';
+import validar2 from './validar2';
 export default function ActualizarUsuarioScreen() {
 
 const params= useLocalSearchParams();
 
 const [nombre,setNombre]= useState(params.nombre)
 const [edad,setEdad]= useState(params.edad)
-
-const actualizarUsuario=()=>{};
+const [id,setId]= useState(params.id)
+const BaseDatos = useSQLiteContext();    
+const actualizarUsuario = async () => {
+  validar2(id, nombre, edad, BaseDatos);
+  router.back();
+  router.back();
+};
 
   return (
     <SafeAreaView style={styles.container}>
@@ -43,10 +50,10 @@ const actualizarUsuario=()=>{};
           keyboardType="numeric"
         />
 
-        <Pressable
+          <Pressable
           style={styles.boton}
           onPress={actualizarUsuario}
-        >
+          >
           <Text style={styles.textoBoton}>
             Guardar cambios
           </Text>

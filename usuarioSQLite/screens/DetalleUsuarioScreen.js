@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { SafeAreaView,View,Text,StyleSheet,Pressable,Modal,} from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import eliminar from './eliminar';
 
 export default function DetalleUsuarioScreen() {
+const BaseDatos = useSQLiteContext();
 
   const{id,nombre,edad} = useLocalSearchParams();
   const actualizarUsuario=()=>{
@@ -18,10 +21,11 @@ export default function DetalleUsuarioScreen() {
 
 
   // Confirmar la eliminación
-  const confirmarEliminacion = () => {
-    console.log('Eliminar usuario:', id);
-    setModalVisible(false);
-  };
+const confirmarEliminacion = async () => {
+  await eliminar(id, BaseDatos);
+  setModalVisible(false);
+  router.back();
+};
 
 
   return (
